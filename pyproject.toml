@@ -32,7 +32,7 @@ dependencies = ["cryptography>=42.0.0"]
 
 [project.urls]
 Homepage = "https://github.com/lbliii/zoomies"
-Documentation = "https://github.com/lbliii/zoomies"
+Documentation = "https://lbliii.github.io/zoomies/"
 Repository = "https://github.com/lbliii/zoomies"
 Changelog = "https://github.com/lbliii/zoomies/blob/main/CHANGELOG.md"
 

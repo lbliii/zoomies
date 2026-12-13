@@ -1,0 +1,51 @@
+presentation:
+  layout: docs
+  skin: lagoon
+  trusted_capabilities:
+  - scripts
+site:
+  name: Zoomies
+  tagline: QUIC and HTTP/3 for Python
+  description: Zoomies handles protocol state. Your event loop delivers datagrams,
+    drives timers and sends the resulting packets.
+  mark: Z
+  home:
+    cta_primary:
+      label: Follow a connection
+      href: /docs/get-started/
+    cta_secondary:
+      label: Understand sans-I/O
+      href: /docs/concepts/
+  navigation:
+    documentation:
+      menu_label: Documentation
+      dropdown_href: /docs/
+      overview:
+        href: /docs/
+        kicker: Explore
+        title: Zoomies
+        blurb: Zoomies handles protocol state. Your event loop delivers datagrams,
+          drives timers and sends the resulting packets.
+      links:
+      - href: /docs/get-started/
+        label: Follow a connection
+        blurb: QUIC and HTTP/3 for Python
+        icon: book-open
+      - href: /docs/concepts/
+        label: Understand sans-I/O
+        blurb: Zoomies documentation
+        icon: code
+    develop:
+      menu_label: Tools
+      dropdown_href: /develop/
+      overview:
+        href: /develop/
+        kicker: Zoomies
+        title: Documentation tools
+        blurb: Explore the catalog and machine-readable reference.
+      links:
+      - href: /develop/
+        label: Catalog and exports
+        blurb: Find Markdown, search and agent resources.
+        icon: code
+mounts: mounts.yaml

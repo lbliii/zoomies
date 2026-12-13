@@ -98,3 +98,6 @@ uv.lock
 # Bengal docs site
 site/public/
 site/.bengal/
+
+# Isolated Furatena checkout for documentation
+/.publisher/

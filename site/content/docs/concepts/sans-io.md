@@ -63,4 +63,4 @@ for dg in conn.send_datagrams():
 ## See also
 
 - [sans-I/O manifesto](https://sans-io.readthedocs.io/) — the original proposal
-- [Architecture](../about/architecture/) — how Zoomies layers compose
+- [Architecture](/docs/about/architecture/) — how Zoomies layers compose

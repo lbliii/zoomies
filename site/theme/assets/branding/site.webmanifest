@@ -1,0 +1,12 @@
+{
+  "name": "Zoomies documentation",
+  "short_name": "Zoomies",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

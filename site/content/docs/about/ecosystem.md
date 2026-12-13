@@ -1,37 +1,25 @@
 ---
-title: The b-stack
-description: How Zoomies fits into the Bengal ecosystem.
+title: Zoomies in the Bengal stack
+description: How Zoomies connects to the other Python libraries and when to use each one.
 weight: 20
+tags: [about, ecosystem]
 ---
 
-## Overview
+Choose Zoomies if you own the event loop and need to drive QUIC and HTTP/3 with datagrams and timers. For an ASGI application, start with Pounce and let the server manage connections.
 
-Zoomies is part of the b-stack — a set of pure Python libraries built for free-threaded Python 3.14t. Each layer is standalone with no cross-dependencies.
+## Choose a starting point
 
-| | Project | Role |
-|--:|---------|------|
-| **ᓚᘏᗢ** | [Bengal](https://github.com/lbliii/bengal) | Static site generator |
-| **∿∿** | [Purr](https://github.com/lbliii/purr) | Content runtime |
-| **⌁⌁** | [Chirp](https://github.com/lbliii/chirp) | Web framework |
-| **=^..^=** | [Pounce](https://github.com/lbliii/pounce) | ASGI server |
-| **)彡** | [Kida](https://github.com/lbliii/kida) | Template engine |
-| **ฅᨐฅ** | [Patitas](https://github.com/lbliii/patitas) | Markdown parser |
-| **⌾⌾⌾** | [Rosettes](https://github.com/lbliii/rosettes) | Syntax highlighter |
-| **⟢⟣** | **Zoomies** | QUIC / HTTP/3 |
+- [Publish documentation with Furatena](https://github.com/lbliii/furatena) to turn a guide into HTML, Markdown and a searchable catalog.
+- [Build a web app with Chirp](https://lbliii.github.io/chirp/) to serve a page and update individual parts of it from Python.
 
-## How they connect
+## Work on a single layer
 
-```
-Request → Pounce (ASGI) → Chirp (routing) → Kida (templates)
-  ↑                                            ↓
-Zoomies (QUIC/H3)                    Patitas (markdown) + Rosettes (syntax)
-```
-
-Zoomies provides the transport layer. Pounce wraps it into an ASGI server. But Zoomies has **zero b-stack imports** — it works anywhere.
-
-## Shared principles
-
-- Pure Python, no C extensions (except `cryptography`)
-- Free-threading native (3.14t)
-- Typed with `py.typed` markers
-- MIT licensed
+| Task | Project |
+| --- | --- |
+| Render components with named slots | [Kida](https://lbliii.github.io/kida/) |
+| Serve an ASGI app | [Pounce](https://lbliii.github.io/pounce/) |
+| Parse Markdown into a typed tree | [Patitas](https://lbliii.github.io/patitas/) |
+| Highlight code | [Rosettes](https://lbliii.github.io/rosettes/) |
+| Drive QUIC and HTTP/3 | [Zoomies](https://lbliii.github.io/zoomies/) |
+| Expose a command to a terminal and an MCP client | [Milo](https://lbliii.github.io/milo-cli/) |
+| Validate and render a page from a single file | [Plume](https://github.com/lbliii/plume) |

@@ -1,0 +1,8 @@
+tags	search/
+tags/changelog	search/?tag=changelog
+tags/docs	search/?tag=docs
+tags/documentation	search/?tag=documentation
+tags/onboarding	search/?tag=onboarding
+tags/quickstart	search/?tag=quickstart
+tags/release	search/?tag=release
+tags/releases	search/?tag=releases
