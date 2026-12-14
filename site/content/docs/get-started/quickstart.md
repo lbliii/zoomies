@@ -53,6 +53,6 @@ for dg in conn.send_datagrams():
 
 ## Next steps
 
-- [Concepts: Sans-I/O pattern](../concepts/sans-io/) — understand the design
-- [Concepts: Connection lifecycle](../concepts/connection-lifecycle/) — handshake through close
-- [Reference: Events](../reference/events/) — all event types
+- [Concepts: Sans-I/O pattern](/docs/concepts/sans-io/) — understand the design
+- [Concepts: Connection lifecycle](/docs/concepts/connection-lifecycle/) — handshake through close
+- [Reference: Events](/docs/reference/events/) — all event types

@@ -1,34 +1,33 @@
 # ⟢⟣ Zoomies
 
-[![PyPI version](https://img.shields.io/pypi/v/zoomies.svg)](https://pypi.org/project/zoomies/)
+[![PyPI version](https://img.shields.io/pypi/v/bengal-zoomies.svg)](https://pypi.org/project/bengal-zoomies/)
 [![Build Status](https://github.com/lbliii/zoomies/actions/workflows/tests.yml/badge.svg)](https://github.com/lbliii/zoomies/actions/workflows/tests.yml)
-[![Python 3.14+](https://img.shields.io/badge/python-3.14+-blue.svg)](https://pypi.org/project/zoomies/)
+[![Python 3.14+](https://img.shields.io/badge/python-3.14+-blue.svg)](https://pypi.org/project/bengal-zoomies/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Status: Beta](https://img.shields.io/badge/status-beta-yellow.svg)](https://pypi.org/project/zoomies/)
+[![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](https://pypi.org/project/bengal-zoomies/)
 
-**Free-threading-native QUIC and HTTP/3 for Python 3.14t — sans-I/O, typed**
+**Bring your own socket and clock**
 
-> **Using zoomies from an AI agent (or moving fast)?** See [CLAUDE.md](CLAUDE.md) for a concise library-user guide: mental model, timing contract, event cheatsheet, and foot-guns.
+Zoomies handles protocol state. Your event loop delivers datagrams, drives timers and sends the resulting packets.
 
-```python
-import time
-from zoomies.core import QuicConnection, QuicConfiguration
-from zoomies.events import HandshakeComplete
+[Follow a connection](https://lbliii.github.io/zoomies/docs/get-started/) · [Understand sans-I/O](https://lbliii.github.io/zoomies/docs/concepts/) · [Architecture](docs/architecture-guide.md)
 
-config = QuicConfiguration(certificate=cert, private_key=key)
-conn = QuicConnection(config)
+**Alpha · Python 3.14+**
 
-# Sans-I/O: feed datagrams in, get events out
-now = time.monotonic()
-events = conn.datagram_received(datagram, addr, now=now)
-for event in events:
-    if isinstance(event, HandshakeComplete):
-        ...
-for dg in conn.send_datagrams(now=now):
-    sock.sendto(dg, addr)
+```bash
+pip install bengal-zoomies
 ```
 
----
+```python
+from zoomies.h3 import Header, decode_headers, encode_headers
+
+headers = [Header(name=":method", value="GET")]
+print(decode_headers(encode_headers(headers)))
+```
+
+The decoded headers contain the original method. A real connection also
+requires your event loop to deliver datagrams and schedule the next timer.
+[Follow a connection](https://lbliii.github.io/zoomies/docs/concepts/connection-lifecycle/).
 
 ## What is Zoomies?
 
@@ -67,7 +66,7 @@ Zoomies is a sans-I/O protocol library for QUIC (RFC 9000) and HTTP/3 (RFC 9114)
 ## Installation
 
 ```bash
-pip install zoomies
+pip install bengal-zoomies
 ```
 
 Requires Python 3.14+
@@ -301,25 +300,6 @@ pytest
 ruff check src tests
 ty check
 ```
-
----
-
-## Related: The Bengal Ecosystem
-
-Zoomies is developed as part of the b-stack but is standalone. No imports from Bengal, Chirp, or Pounce. A structured reactive stack — every layer written in pure Python for 3.14t free-threading.
-
-| | | | |
-|--:|---|---|---|
-| **ᓚᘏᗢ** | [Bengal](https://github.com/lbliii/bengal) | Static site generator | [Docs](https://lbliii.github.io/bengal/) |
-| **∿∿** | [Purr](https://github.com/lbliii/purr) | Content runtime | — |
-| **⌁⌁** | [Chirp](https://github.com/lbliii/chirp) | Web framework | [Docs](https://lbliii.github.io/chirp/) |
-| **=^..^=** | [Pounce](https://github.com/lbliii/pounce) | ASGI server | [Docs](https://lbliii.github.io/pounce/) |
-| **)彡** | [Kida](https://github.com/lbliii/kida) | Template engine | [Docs](https://lbliii.github.io/kida/) |
-| **ฅᨐฅ** | [Patitas](https://github.com/lbliii/patitas) | Markdown parser | [Docs](https://lbliii.github.io/patitas/) |
-| **⌾⌾⌾** | [Rosettes](https://github.com/lbliii/rosettes) | Syntax highlighter | [Docs](https://lbliii.github.io/rosettes/) |
-| **⟢⟣** | **Zoomies** | QUIC/HTTP/3 ← You are here | — |
-
-Python-native. Free-threading ready. No npm required.
 
 ---
 

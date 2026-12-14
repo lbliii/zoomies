@@ -20,8 +20,8 @@ help:
 	@echo "  make lint       - Run ruff linter"
 	@echo "  make format     - Run ruff formatter"
 	@echo "  make ty         - Run ty type checker"
-	@echo "  make docs       - Build documentation site (requires bengal)"
-	@echo "  make docs-serve - Start dev server for docs (requires bengal)"
+	@echo "  make docs       - Build documentation site (see docs/architecture-guide.md)"
+	@echo "  make docs-serve - Start dev server for docs (see docs/architecture-guide.md)"
 	@echo "  make build      - Build distribution packages"
 	@echo "  make publish    - Publish to PyPI (uses .env for token)"
 	@echo "  make release    - Build and publish in one step"
@@ -54,17 +54,15 @@ ty:
 	uv run ty check src/zoomies
 
 # =============================================================================
-# Docs (requires bengal)
+# Docs (see docs/architecture-guide.md)
 # =============================================================================
 
 docs:
 	@echo "Building documentation site..."
-	uv sync --group docs
-	cd site && uv run bengal build
+	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site export --fresh
 
 docs-serve:
-	uv sync --group docs
-	cd site && uv run bengal serve
+	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site serve --author
 
 # =============================================================================
 # Build & Release

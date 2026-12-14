@@ -1,0 +1,6 @@
+mounts:
+  - id: zoomies
+    label: Zoomies
+    content_root: content
+    default: true
+    extensions: [".md"]

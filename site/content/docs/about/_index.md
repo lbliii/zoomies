@@ -2,7 +2,7 @@
 title: About
 description: Architecture, design decisions, and the b-stack ecosystem
 weight: 50
-layout: list
+layout: doc_list
 menu:
   main:
     weight: 40
