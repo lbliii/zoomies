@@ -3,6 +3,7 @@ presentation:
   skin: lagoon
   trusted_capabilities:
   - scripts
+brand: true
 site:
   name: Zoomies
   tagline: QUIC and HTTP/3 for Python
