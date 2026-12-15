@@ -55,6 +55,7 @@ These must remain true throughout or we stop and reassess:
 class PathChallengeFrame:
     data: bytes  # exactly 8 bytes
 
+
 @dataclass(frozen=True)
 class PathResponseFrame:
     data: bytes  # exactly 8 bytes
@@ -121,6 +122,7 @@ datagram_received(data, new_addr)
 class ConnectionMigrated:
     old_addr: tuple[str, int]
     new_addr: tuple[str, int]
+
 
 @dataclass(frozen=True)
 class PathValidationFailed:

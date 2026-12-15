@@ -24,6 +24,7 @@ config = QuicConfiguration(certificate=cert, private_key=key)
 quic = QuicConnection(config)
 h3 = H3Connection(sender=quic)
 
+
 # UDP receive loop (Pounce owns the socket)
 def on_datagram(data: bytes, addr: tuple[str, int]) -> None:
     events = quic.datagram_received(data, addr)

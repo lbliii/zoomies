@@ -39,5 +39,6 @@ uv sync --group dev
 
 ```python
 import zoomies
+
 print(zoomies.__version__)
 ```
