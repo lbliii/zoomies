@@ -1,8 +1,6 @@
 presentation:
   layout: docs
-  skin: lagoon
-  trusted_capabilities:
-  - scripts
+  skin: vanilla
 brand: true
 site:
   name: Zoomies

@@ -14,8 +14,6 @@ category: onboarding
 icon: rocket
 ---
 
-# Get Started
-
 ## Install
 
 ```bash
