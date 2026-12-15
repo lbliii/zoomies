@@ -52,13 +52,15 @@ SERVER = ("127.0.0.1", 4433)
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.setblocking(False)
 
-conn = QuicConnection(QuicConfiguration(
-    is_client=True,
-    verify_mode=False,       # skip cert validation for loopback; set ca_certs for prod
-    server_name="localhost",
-    idle_timeout=30.0,
-))
-conn.connect()                # generates Initial packet with ClientHello
+conn = QuicConnection(
+    QuicConfiguration(
+        is_client=True,
+        verify_mode=False,  # skip cert validation for loopback; set ca_certs for prod
+        server_name="localhost",
+        idle_timeout=30.0,
+    )
+)
+conn.connect()  # generates Initial packet with ClientHello
 
 while True:
     now = time.monotonic()

@@ -69,8 +69,10 @@ class MyPolicy:
         # Accept if ticket is fresh enough
         return True
 
+
 config = QuicConfiguration(
-    certificate=cert, private_key=key,
+    certificate=cert,
+    private_key=key,
     zero_rtt_policy=MyPolicy(),
 )
 ```

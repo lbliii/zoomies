@@ -35,10 +35,12 @@ Each `QuicConnection` instance should be owned by one thread. Multiple connectio
 import threading
 from zoomies.core import QuicConnection, QuicConfiguration
 
+
 def handle_connection(config, datagram, addr):
     conn = QuicConnection(config)
     events = conn.datagram_received(datagram, addr)
     # ... handle events ...
+
 
 # Each thread gets its own connection — no locks needed
 for datagram, addr in incoming:
@@ -50,5 +52,6 @@ for datagram, addr in incoming:
 
 ```python
 import sys
+
 print(sys._is_gil_enabled())  # False on 3.14t with PYTHON_GIL=0
 ```

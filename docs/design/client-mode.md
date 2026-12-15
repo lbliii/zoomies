@@ -91,11 +91,11 @@ master_secret  = HKDF-Extract(derived2, 0)
 @dataclass(frozen=True, slots=True)
 class QuicConfiguration:
     is_client: bool = False
-    certificate: bytes = b""      # required for server, ignored by client
-    private_key: bytes = b""      # required for server, ignored by client
+    certificate: bytes = b""  # required for server, ignored by client
+    private_key: bytes = b""  # required for server, ignored by client
     ca_certs: bytes | None = None  # PEM CA bundle for client cert verification
-    verify_mode: bool = True       # set False to skip verification (testing)
-    server_name: str | None = None # SNI for client handshake
+    verify_mode: bool = True  # set False to skip verification (testing)
+    server_name: str | None = None  # SNI for client handshake
     max_data: int = 0
     max_stream_data: int = 0
     idle_timeout: float = 30.0
@@ -190,12 +190,15 @@ events = conn.datagram_received(data, addr)
 
 # After HandshakeComplete event:
 h3 = H3Connection(sender=conn)
-h3.send_headers(stream_id=0, headers=[
-    (b":method", b"GET"),
-    (b":path", b"/"),
-    (b":scheme", b"https"),
-    (b":authority", b"example.com"),
-])
+h3.send_headers(
+    stream_id=0,
+    headers=[
+        (b":method", b"GET"),
+        (b":path", b"/"),
+        (b":scheme", b"https"),
+        (b":authority", b"example.com"),
+    ],
+)
 ```
 
 ### Server usage (unchanged)
