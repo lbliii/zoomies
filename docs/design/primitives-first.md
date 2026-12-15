@@ -57,22 +57,30 @@ from enum import IntEnum
 
 # --- Identifiers (RFC 9000) ---
 
+
 @dataclass(frozen=True, slots=True)
 class ConnectionId:
     """0–20 bytes. Canonical key for a connection."""
+
     value: bytes
+
 
 @dataclass(frozen=True, slots=True)
 class StreamId:
     """62-bit. Bit 0 = initiator, bit 1 = direction (RFC 9000 2.1)."""
+
     value: int
+
 
 @dataclass(frozen=True, slots=True)
 class PacketNumber:
     """62-bit. Monotonically increasing per packet number space."""
+
     value: int
 
+
 # --- Frame types (RFC 9000 12–19) ---
+
 
 class FrameType(IntEnum):
     PADDING = 0x00
@@ -80,7 +88,9 @@ class FrameType(IntEnum):
     ACK = 0x02
     # ... STREAM, MAX_DATA, etc.
 
+
 # --- Packet types ---
+
 
 class PacketType(IntEnum):
     INITIAL = 0
@@ -101,13 +111,16 @@ class PacketType(IntEnum):
 ```python
 # zoomies/contracts/keys.py
 
+
 def connection_key(cid: ConnectionId) -> str:
     """Canonical key for connection lookups. Use everywhere."""
     return cid.value.hex()
 
+
 def stream_key(cid: ConnectionId, sid: StreamId) -> str:
     """Canonical key for stream lookups within a connection."""
     return f"{connection_key(cid)}:{sid.value}"
+
 
 def packet_space_key(cid: ConnectionId, space: PacketNumberSpace) -> str:
     """Key for packet number / crypto state per space (initial, handshake, 1rtt)."""
@@ -125,8 +138,10 @@ def packet_space_key(cid: ConnectionId, space: PacketNumberSpace) -> str:
 ```python
 # zoomies/encoding/varint.py
 
+
 def pull_varint(buf: Buffer) -> int: ...
 def push_varint(buf: Buffer, value: int) -> None: ...
+
 
 # zoomies/encoding/bytes.py
 def pull_bytes(buf: Buffer, n: int) -> bytes: ...
@@ -144,12 +159,14 @@ def push_bytes(buf: Buffer, data: bytes) -> None: ...
 ```python
 # zoomies/frames/stream.py
 
+
 @dataclass(frozen=True, slots=True)
 class StreamFrame:
     stream_id: StreamId
     offset: int
     data: bytes
     fin: bool
+
 
 def pull_stream_frame(buf: Buffer) -> StreamFrame: ...
 def push_stream_frame(buf: Buffer, frame: StreamFrame) -> None: ...
@@ -185,9 +202,12 @@ class LongHeader:
 ```python
 # zoomies/crypto/protocol.py
 
+
 class PacketProtector(Protocol):
     def protect(self, plain_header: bytes, plain_payload: bytes, pn: PacketNumber) -> bytes: ...
-    def unprotect(self, encrypted: bytes, header_len: int, expected_pn: PacketNumber) -> tuple[bytes, bytes, PacketNumber]: ...
+    def unprotect(
+        self, encrypted: bytes, header_len: int, expected_pn: PacketNumber
+    ) -> tuple[bytes, bytes, PacketNumber]: ...
 ```
 
 **Contract:** `unprotect(protect(h, p, pn)) == (h, p, pn)`.
@@ -202,6 +222,7 @@ class PacketProtector(Protocol):
 @dataclass(frozen=True, slots=True)
 class StreamReceiveState:
     """Invariant: data is contiguous from offset 0; fin implies complete."""
+
     stream_id: StreamId
     data: bytes
     fin: bool
@@ -218,15 +239,17 @@ class StreamReceiveState:
 
 ```python
 class ConnectionState(StrEnum):
-    INITIAL = "initial"       # waiting for client initial
-    HANDSHAKE = "handshake"   # TLS in progress
-    ONE_RTT = "one_rtt"      # connected
+    INITIAL = "initial"  # waiting for client initial
+    HANDSHAKE = "handshake"  # TLS in progress
+    ONE_RTT = "one_rtt"  # connected
     DRAINING = "draining"
     CLOSED = "closed"
+
 
 @dataclass
 class Connection:
     """Key: connection_key(cid). All lookups use that."""
+
     cid: ConnectionId
     state: ConnectionState
     # ... streams, crypto, etc.
@@ -253,8 +276,10 @@ class BufferLike(Protocol):
     def tell(self) -> int: ...
     def data_slice(self, start: int, end: int) -> bytes: ...
 
+
 class FrameDecoder(Protocol):
     def decode(self, buf: BufferLike) -> Frame: ...
+
 
 class FrameEncoder(Protocol):
     def encode(self, buf: BufferLike, frame: Frame) -> None: ...

@@ -73,6 +73,7 @@ Client (repeat connection)              Server
 @dataclass(frozen=True, slots=True)
 class SessionTicket:
     """Opaque session ticket for 0-RTT resumption."""
+
     ticket: bytes
     resumption_secret: bytes
     max_early_data: int
@@ -80,11 +81,12 @@ class SessionTicket:
     timestamp: float
     lifetime: int  # seconds
 
+
 class ZeroRttState(StrEnum):
-    NONE = "none"           # No 0-RTT attempted
+    NONE = "none"  # No 0-RTT attempted
     ATTEMPTING = "attempting"  # Client sent 0-RTT data
-    ACCEPTED = "accepted"    # Server confirmed acceptance
-    REJECTED = "rejected"    # Server rejected, resend as 1-RTT
+    ACCEPTED = "accepted"  # Server confirmed acceptance
+    REJECTED = "rejected"  # Server rejected, resend as 1-RTT
 ```
 
 **New crypto context:** `_zero_rtt_crypto: CryptoPair | None` derived from `early_secret` via HKDF.

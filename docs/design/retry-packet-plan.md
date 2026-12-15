@@ -64,7 +64,9 @@ Client                              Server
 class RetryTokenHandler(Protocol):
     def generate_token(self, original_dcid: bytes, client_addr: tuple[str, int]) -> bytes: ...
     def validate_token(self, token: bytes, client_addr: tuple[str, int]) -> bytes | None: ...
+
     #                                                returns ODCID or None if invalid
+
 
 # Configuration addition
 @dataclass
@@ -78,6 +80,7 @@ class QuicConfiguration:
 @dataclass(frozen=True, slots=True)
 class RetryReceived(QuicEvent):
     """Server sent Retry — connection will resend Initial with token."""
+
     retry_source_cid: bytes
 ```
 

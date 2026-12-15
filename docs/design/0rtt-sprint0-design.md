@@ -77,8 +77,8 @@ Once `client_early_traffic_secret` is derived, QUIC keys follow the same pattern
 ```python
 # Identical to derive_key_iv_hp() — no new function needed
 key = hkdf_expand_label(SHA256, client_early_traffic_secret, b"quic key", b"", 16)
-iv  = hkdf_expand_label(SHA256, client_early_traffic_secret, b"quic iv",  b"", 12)
-hp  = hkdf_expand_label(SHA256, client_early_traffic_secret, b"quic hp",  b"", 16)
+iv = hkdf_expand_label(SHA256, client_early_traffic_secret, b"quic iv", b"", 12)
+hp = hkdf_expand_label(SHA256, client_early_traffic_secret, b"quic hp", b"", 16)
 ```
 
 ### SessionTicket Type
@@ -91,15 +91,16 @@ class SessionTicket:
     Issued by server after handshake via NewSessionTicket message.
     Client stores and presents on reconnection.
     """
-    ticket: bytes                              # Opaque ticket data
-    resumption_secret: bytes                   # resumption_master_secret
-    max_early_data: int                        # 0xFFFFFFFF = unlimited (RFC 8446 §4.6.1)
+
+    ticket: bytes  # Opaque ticket data
+    resumption_secret: bytes  # resumption_master_secret
+    max_early_data: int  # 0xFFFFFFFF = unlimited (RFC 8446 §4.6.1)
     transport_parameters: QuicTransportParameters  # Saved for 0-RTT flow control
     cipher_suite: int = CIPHER_SUITE_AES_128_GCM
-    timestamp: float = 0.0                     # When ticket was issued (monotonic)
-    lifetime: int = 7200                       # Server-specified lifetime in seconds
-    age_add: int = 0                           # Obfuscated ticket age (RFC 8446 §4.6.1)
-    nonce: bytes = b""                         # Ticket nonce for PSK derivation
+    timestamp: float = 0.0  # When ticket was issued (monotonic)
+    lifetime: int = 7200  # Server-specified lifetime in seconds
+    age_add: int = 0  # Obfuscated ticket age (RFC 8446 §4.6.1)
+    nonce: bytes = b""  # Ticket nonce for PSK derivation
 ```
 
 **PSK derivation from ticket** (RFC 8446 §4.6.1):
@@ -136,8 +137,8 @@ Server sends this as a post-handshake message in the 1-RTT epoch. The `ticket` f
 The `pre_shared_key` extension in ClientHello includes a binder — an HMAC proving the client possesses the PSK. The binder is computed over a truncated ClientHello (everything up to but not including the binder value itself).
 
 ```python
-binder_key = Derive-Secret(early_secret, "res binder", "")
-binder = HMAC(binder_key, Transcript-Hash(truncated_ClientHello))
+binder_key = Derive - Secret(early_secret, "res binder", "")
+binder = HMAC(binder_key, Transcript - Hash(truncated_ClientHello))
 ```
 
 **Implementation note**: This requires computing the ClientHello in two passes:
@@ -176,6 +177,7 @@ RFC 9001 §9.2 requires servers to either:
 
 ```python
 from typing import Protocol
+
 
 class ZeroRttPolicy(Protocol):
     """Caller-provided 0-RTT replay policy.
@@ -347,13 +349,16 @@ Two new events for the application layer:
 class ZeroRttAccepted:
     """Server accepted 0-RTT data."""
 
+
 @dataclass(frozen=True, slots=True)
 class ZeroRttRejected:
     """Server rejected 0-RTT. Data will be resent as 1-RTT automatically."""
 
+
 @dataclass(frozen=True, slots=True)
 class SessionTicketReceived:
     """Server issued a session ticket for future 0-RTT."""
+
     ticket: SessionTicket
 ```
 
