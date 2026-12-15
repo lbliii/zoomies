@@ -129,7 +129,9 @@ for dg in conn.send_datagrams(now=now):
 import time
 from zoomies.core import QuicConnection, QuicConfiguration
 
-config = QuicConfiguration(is_client=True, verify_mode=False)  # test only — use ca_certs in production
+config = QuicConfiguration(
+    is_client=True, verify_mode=False
+)  # test only — use ca_certs in production
 conn = QuicConnection(config)
 conn.connect()
 
@@ -259,10 +261,16 @@ from zoomies.events import H3HeadersReceived, H3DataReceived
 h3 = H3Connection(sender=quic_conn)
 
 # Client: send request
-h3.send_headers(stream_id=0, headers=[
-    (b":method", b"GET"), (b":path", b"/"),
-    (b":scheme", b"https"), (b":authority", b"localhost"),
-], end_stream=True)
+h3.send_headers(
+    stream_id=0,
+    headers=[
+        (b":method", b"GET"),
+        (b":path", b"/"),
+        (b":scheme", b"https"),
+        (b":authority", b"localhost"),
+    ],
+    end_stream=True,
+)
 
 # Server: process QUIC events through H3
 for quic_event in events:
