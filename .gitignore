@@ -99,5 +99,5 @@ uv.lock
 site/public/
 site/.bengal/
 
-# Isolated Furatena checkout for documentation
+# Isolated Furatena environment for documentation
 /.publisher/
