@@ -32,17 +32,17 @@
         </g>
       </svg>
       <div data-fura-steps hidden role="group" aria-label="Inspect an exchange">
-        <button type="button" data-fura-stop="0">Receive</button>
-        <button type="button" data-fura-stop="0.5">Advance</button>
-        <button type="button" data-fura-stop="1">Send</button>
+        <button type="button" data-fura-stop="0" aria-describedby="relay-note-0">Receive</button>
+        <button type="button" data-fura-stop="0.5" aria-describedby="relay-note-1">Advance</button>
+        <button type="button" data-fura-stop="1" aria-describedby="relay-note-2">Send</button>
       </div>
       <figcaption>
-        <span data-fura-note="0">Your event loop reads a datagram from the socket.</span>
-        <span data-fura-note="0.5">Zoomies advances the connection state using your clock.</span>
-        <span data-fura-note="1">Your event loop sends any datagrams queued by Zoomies.</span>
+        <span data-fura-note="0" id="relay-note-0">Your event loop reads a datagram from the socket.</span>
+        <span data-fura-note="0.5" id="relay-note-1">Zoomies advances the connection state using your clock.</span>
+        <span data-fura-note="1" id="relay-note-2">Your event loop sends any datagrams queued by Zoomies.</span>
+        <button hidden type="button" data-fura-cue data-fura-replay
+          class="fura-marketing-button" style="margin-top:1rem;justify-self:center">Trace the exchange ↻</button>
       </figcaption>
-      <button hidden type="button" data-fura-cue data-fura-replay
-        class="fura-marketing-button" style="margin-top:1rem">Trace the exchange ↻</button>
     </figure>
   </header>
   <div class="prose docs-content chirp-theme-docs-layout__content">
