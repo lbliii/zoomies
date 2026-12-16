@@ -76,7 +76,7 @@ while True:
     sock.settimeout(None if deadline is None else max(0, deadline - monotonic()))
     try:
         data = sock.recv(65535)
-    except (TimeoutError, BlockingIOError):
+    except TimeoutError, BlockingIOError:
         data = None
 ```
 

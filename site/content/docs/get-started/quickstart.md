@@ -43,6 +43,7 @@ from time import monotonic
 from zoomies import QuicConnection
 from zoomies.events import HandshakeComplete
 
+
 def receive(conn: QuicConnection, sock, datagram, addr):
     events = conn.datagram_received(datagram, addr, now=monotonic())
     for event in events:

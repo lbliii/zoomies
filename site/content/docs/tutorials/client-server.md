@@ -58,7 +58,9 @@ def h3_events(quic_events: list, h3: H3Connection) -> list:
 # --- Create connections ---
 
 server_quic = QuicConnection(QuicConfiguration(certificate=cert, private_key=key))
-client_quic = QuicConnection(QuicConfiguration(is_client=True, ca_certs=cert, server_name="localhost"))
+client_quic = QuicConnection(
+    QuicConfiguration(is_client=True, ca_certs=cert, server_name="localhost")
+)
 
 h3_client = H3Connection(sender=client_quic)
 h3_server = H3Connection(sender=server_quic)
