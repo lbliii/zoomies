@@ -25,6 +25,7 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
 ## The code
 
 ```python
+from time import monotonic
 from zoomies import QuicConfiguration, QuicConnection
 from zoomies.events import H3DataReceived, H3HeadersReceived
 from zoomies.h3 import H3Connection
@@ -41,8 +42,8 @@ with open("key.pem", "rb") as f:
 def transfer(sender: QuicConnection, receiver: QuicConnection) -> list:
     """Move datagrams from sender to receiver, return events."""
     events = []
-    for dg in sender.send_datagrams():
-        events.extend(receiver.datagram_received(dg, ADDR))
+    for dg in sender.send_datagrams(now=monotonic()):
+        events.extend(receiver.datagram_received(dg, ADDR, now=monotonic()))
     return events
 
 
@@ -57,7 +58,7 @@ def h3_events(quic_events: list, h3: H3Connection) -> list:
 # --- Create connections ---
 
 server_quic = QuicConnection(QuicConfiguration(certificate=cert, private_key=key))
-client_quic = QuicConnection(QuicConfiguration(is_client=True, verify_mode=False))
+client_quic = QuicConnection(QuicConfiguration(is_client=True, ca_certs=cert, server_name="localhost"))
 
 h3_client = H3Connection(sender=client_quic)
 h3_server = H3Connection(sender=server_quic)
