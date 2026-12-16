@@ -19,13 +19,19 @@ Initial → Handshake → 1-RTT (application data) → Close
 Clients initiate the handshake by calling `connect()`:
 
 ```python
-from zoomies.core import QuicConnection, QuicConfiguration
+from pathlib import Path
+from time import monotonic
+from zoomies import QuicConnection, QuicConfiguration
 
-client = QuicConnection(QuicConfiguration(is_client=True))
+# Supply your trusted CA bundle and server hostname.
+config = QuicConfiguration(
+    is_client=True, ca_certs=Path("ca.pem").read_bytes(), server_name="example.com"
+)
+client = QuicConnection(config)
 client.connect()
 
 # Send the Initial packet
-for dg in client.send_datagrams():
+for dg in client.send_datagrams(now=monotonic()):
     sock.sendto(dg, server_addr)
 ```
 
@@ -38,7 +44,7 @@ The TLS 1.3 handshake runs inside QUIC CRYPTO frames. Zoomies handles:
 3. **HandshakeComplete event** — Keys derived, 1-RTT ready
 
 ```python
-events = conn.datagram_received(datagram, addr)
+events = client.datagram_received(datagram, addr, now=monotonic())
 for event in events:
     if isinstance(event, HandshakeComplete):
         # Connection is ready for application data
@@ -50,10 +56,10 @@ for event in events:
 When a client reconnects with a session ticket from a previous connection, it can send application data in the very first flight — before the handshake completes.
 
 ```python
-from zoomies.crypto.tls import SessionTicket
+from dataclasses import replace
 
 # Reconnect with a stored ticket
-config = QuicConfiguration(is_client=True, session_ticket=stored_ticket)
+config = replace(config, session_ticket=stored_ticket)
 client = QuicConnection(config)
 client.connect()
 
@@ -90,8 +96,9 @@ Stream IDs follow RFC 9000 §2.1. Client-initiated bidirectional streams use IDs
 conn.send_stream_data(0, b"hello")
 
 # Receive stream data via events
-case StreamDataReceived(stream_id=sid, data=data, end_stream=fin):
-    ...
+match event:
+    case StreamDataReceived(stream_id=sid, data=data, end_stream=fin):
+        ...
 ```
 
 ## Loss recovery
@@ -111,7 +118,8 @@ The recovery layer is integrated into `QuicConnection` — no extra setup needed
 Connections close via `CONNECTION_CLOSE` frame or idle timeout.
 
 ```python
-case ConnectionClosed():
-    # Clean up resources
-    ...
+match event:
+    case ConnectionClosed():
+        # Clean up resources
+        ...
 ```

@@ -1,6 +1,6 @@
 ---
 title: Zoomies | QUIC and HTTP/3 for Python
-description: Zoomies handles protocol state. Your event loop delivers datagrams, drives timers and sends the resulting packets.
+description: Zoomies handles QUIC and HTTP/3 in Python. Your event loop delivers datagrams, drives timers and sends the resulting packets.
 layout: home
 ---
 
@@ -23,7 +23,10 @@ requires your event loop to deliver datagrams and schedule the next timer.
 
 ## Continue
 
-- [Follow a connection](/docs/get-started/)
-- [Understand sans-I/O](/docs/concepts/)
+- [Install Zoomies](/docs/get-started/)
+- [Understand sans-I/O](/docs/concepts/sans-io/)
 - [Browse the documentation](/docs/)
+- [API reference](/docs/reference/)
+- [Release notes](/releases/)
+- [Documentation exports](/develop/)
 - [How Zoomies works](https://github.com/lbliii/zoomies/blob/main/docs/architecture-guide.md)

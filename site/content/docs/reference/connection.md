@@ -27,29 +27,29 @@ conn.connect()
 
 ### datagram_received
 
-Feed a UDP datagram into the connection. Returns a list of events.
+Import `monotonic` from `time` and use that clock for all connection deadlines. Feed a UDP datagram into the connection. Returns a list of events.
 
 ```python
-events: list[QuicEvent] = conn.datagram_received(data, addr, now=0.0)
+events: list[QuicEvent] = conn.datagram_received(data, addr, now=monotonic())
 ```
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `data` | `bytes` | Raw UDP payload |
 | `addr` | `tuple[str, int]` | Source address `(host, port)` |
-| `now` | `float` | Current time (default `0.0`) |
+| `now` | `float` | Monotonic time in seconds |
 
 ### send_datagrams
 
 Get outbound datagrams that the connection wants to send.
 
 ```python
-datagrams: list[bytes] = conn.send_datagrams(now=0.0)
+datagrams: list[bytes] = conn.send_datagrams(now=monotonic())
 ```
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `now` | `float` | Current time (default `0.0`) |
+| `now` | `float` | Monotonic time in seconds |
 
 ### send_stream_data
 

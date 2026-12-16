@@ -2,10 +2,13 @@
 
 import json
 import os
+import re
 import shutil
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+
+import yaml
 
 site = Path(__file__).resolve().parent
 output = Path(os.environ.get("FURA_OUTPUT_ROOT", site)).resolve()
@@ -33,7 +36,32 @@ def stage() -> None:
             metadata.write_text(portable)
 
 
+def verify_defaults() -> None:
+    """Keep the customer example on stock Docs, including navigation and recovery."""
+    config = yaml.safe_load((site / "docs.yaml").read_text())
+    if (
+        set(config) != {"presentation", "site", "mounts"}
+        or config["presentation"] != {"layout": "docs", "skin": "vanilla"}
+        or set(config["site"]) - {"name", "tagline", "description"}
+    ):
+        raise ValueError("Keep site/docs.yaml on packaged Docs and Vanilla with site identity only")
+    identity = {"theme/assets/branding/favicon.svg", "theme/assets/branding/site.webmanifest"}
+    for folder in ("theme", "templates", "presentation"):
+        for path in (site / folder).rglob("*"):
+            if path.is_file() and path.relative_to(site).as_posix() not in identity:
+                raise ValueError(f"Move presentation changes upstream to Furatena: {path}")
+    if (site / "brand/starter.yaml").exists():
+        raise ValueError("Use Furatena's default recovery pages")
+    for route in ("", "docs/", "docs/get-started/", "404.html"):
+        html = (public / (route if route.endswith(".html") else route + "index.html")).read_text()
+        for kind, name in (("layout", "docs"), ("skin", "vanilla")):
+            marker = rf'name="furatena:presentation-{kind}" content="{name}@[^"]+:packaged"'
+            if not re.search(marker, html):
+                raise ValueError(f"Expected packaged {name} on /{route}")
+
+
 def verify() -> None:
+    verify_defaults()
     catalog = json.loads((public / "catalog.json").read_text())
     if not catalog["pages"] or not (public / "search.json").stat().st_size:
         raise ValueError("Empty documentation export")

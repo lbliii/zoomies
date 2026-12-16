@@ -17,7 +17,7 @@ icon: rocket
 ## Install
 
 ```bash
-pip install zoomies
+pip install bengal-zoomies
 ```
 
 Requires Python 3.14 or later. See [[docs/get-started/installation|installation guide]] for details.

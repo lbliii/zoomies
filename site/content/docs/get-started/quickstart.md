@@ -10,10 +10,15 @@ weight: 20
 from zoomies.encoding import Buffer
 from zoomies.packet import pull_quic_header
 
+# A sample Initial header with two eight-byte connection IDs and a dummy payload.
+raw_bytes = bytes.fromhex("c0 00000001 08") + b"destcid8"
+raw_bytes += bytes.fromhex("08") + b"srccid08" + bytes.fromhex("00 04") + bytes(4)
 buf = Buffer(data=raw_bytes)
 header = pull_quic_header(buf, host_cid_length=None)
 print(f"Version: {header.version:#x}, CID: {header.destination_cid}")
 ```
+
+The version is `0x1` and the destination ID is `b'destcid8'`. This example only parses the header.
 
 ## QPACK encode/decode
 
@@ -26,29 +31,28 @@ headers = [
     Header(name=":scheme", value="https"),
 ]
 encoded = encode_headers(headers)
-decoded = decode_headers(encoded)
+assert decode_headers(encoded) == headers
 ```
 
 ## Sans-I/O connection
 
-Zoomies never touches sockets. You feed datagrams in, get events and outbound datagrams out.
+Your event loop supplies the socket, the datagram and its sender. Create one connection per peer with your certificate and private key, then call this function for each datagram on that connection. See [HTTP/3 client and server](/docs/tutorials/client-server/) for a complete exchange.
 
 ```python
-from zoomies.core import QuicConnection, QuicConfiguration
+from time import monotonic
+from zoomies import QuicConnection
 from zoomies.events import HandshakeComplete
 
-config = QuicConfiguration(certificate=cert, private_key=key)
-conn = QuicConnection(config)
 
-# Feed a received UDP datagram
-events = conn.datagram_received(datagram, addr)
-for event in events:
-    if isinstance(event, HandshakeComplete):
-        print("Handshake done!")
+def receive(conn: QuicConnection, sock, datagram, addr):
+    events = conn.datagram_received(datagram, addr, now=monotonic())
+    for event in events:
+        if isinstance(event, HandshakeComplete):
+            print("Handshake done!")
 
-# Get datagrams to send
-for dg in conn.send_datagrams():
-    sock.sendto(dg, addr)
+    for dg in conn.send_datagrams(now=monotonic()):
+        sock.sendto(dg, addr)
+    return conn.get_timer()
 ```
 
 ## Next steps

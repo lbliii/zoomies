@@ -28,8 +28,10 @@ Every Zoomies API follows the same pattern:
 3. **Output**: Get events (what happened) and datagrams (what to send)
 
 ```python
+from time import monotonic
+
 # You own the socket
-events = conn.datagram_received(datagram, addr)
+events = conn.datagram_received(datagram, addr, now=monotonic())
 
 # React to events
 for event in events:
@@ -40,7 +42,7 @@ for event in events:
             ...
 
 # Send what the connection produced
-for dg in conn.send_datagrams():
+for dg in conn.send_datagrams(now=monotonic()):
     sock.sendto(dg, addr)
 ```
 
@@ -55,8 +57,8 @@ if timeout is not None:
     ...
 
 # When the timer fires:
-events = conn.handle_timer()
-for dg in conn.send_datagrams():
+events = conn.handle_timer(monotonic())
+for dg in conn.send_datagrams(now=monotonic()):
     sock.sendto(dg, addr)
 ```
 

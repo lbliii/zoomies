@@ -31,8 +31,9 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
 
 ```python
 import socket
+from time import monotonic
 from zoomies.core import QuicConnection, QuicConfiguration
-from zoomies.events import HandshakeComplete, StreamDataReceived
+from zoomies.events import ConnectionClosed, HandshakeComplete, StreamDataReceived
 
 # Load certs
 with open("cert.pem", "rb") as f:
@@ -45,28 +46,38 @@ conn = QuicConnection(config)
 
 # Bind UDP socket
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-sock.bind(("0.0.0.0", 4433))
-print("Listening on :4433")
+sock.bind(("127.0.0.1", 4433))
+print("Listening on 127.0.0.1:4433")
 
+# This demo handles a single peer on loopback.
+data, addr = sock.recvfrom(65535)
+sock.connect(addr)
 while True:
-    data, addr = sock.recvfrom(65535)
-    events = conn.datagram_received(data, addr)
+    if data is None:
+        events = conn.handle_timer(monotonic())
+    else:
+        events = conn.datagram_received(data, addr, now=monotonic())
 
     for event in events:
         match event:
+            case ConnectionClosed():
+                sock.close()
+                raise SystemExit
             case HandshakeComplete():
                 print(f"Handshake complete with {addr}")
             case StreamDataReceived(stream_id=sid, data=payload):
                 print(f"Stream {sid}: {payload!r}")
                 conn.send_stream_data(sid, payload)  # echo
 
-    for dg in conn.send_datagrams():
-        sock.sendto(dg, addr)
+    for dg in conn.send_datagrams(now=monotonic()):
+        sock.send(dg)
 
-    # Handle timers
-    timeout = conn.get_timer()
-    if timeout is not None:
-        sock.settimeout(max(0, timeout - __import__("time").monotonic()))
+    deadline = conn.get_timer()
+    sock.settimeout(None if deadline is None else max(0, deadline - monotonic()))
+    try:
+        data = sock.recv(65535)
+    except TimeoutError, BlockingIOError:
+        data = None
 ```
 
 ## What's happening

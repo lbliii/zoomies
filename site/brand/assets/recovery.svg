@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 152">
-  <rect width="240" height="152" rx="28" fill="#123c40"/>
-  <g fill="#f8dec1">
-    <path d="M19 73H52L85 28L117 76L85 124L52 79H19ZM61 76L85 110L108 76L85 42Z" fill-rule="evenodd"/>
-    <path d="M221 73H188L155 28L123 76L155 124L188 79H221ZM179 76L155 110L132 76L155 42Z" fill-rule="evenodd"/>
-  </g>
-</svg>

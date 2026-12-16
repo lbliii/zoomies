@@ -25,8 +25,9 @@ config = QuicConfiguration(
 | `ca_certs` | `bytes \| None` | `None` | PEM-encoded CA bundle for peer verification |
 | `verify_mode` | `bool` | `True` | Verify the peer's certificate chain |
 | `server_name` | `str \| None` | `None` | SNI hostname (client only) |
-| `max_data` | `int` | `0` | Connection-level flow control limit (bytes) |
-| `max_stream_data` | `int` | `0` | Per-stream flow control limit (bytes) |
+| `max_data` | `int` | `1_048_576` | Connection-level flow control limit (bytes) |
+| `max_stream_data` | `int` | `1_048_576` | Per-stream flow control limit (bytes) |
+| `max_send_queue_bytes` | `int` | `16_777_216` | Outbound queue limit (bytes) |
 | `idle_timeout` | `float` | `30.0` | Connection idle timeout (seconds) |
 | `session_ticket` | `SessionTicket \| None` | `None` | Stored session ticket for 0-RTT resumption (client only) |
 | `zero_rtt_policy` | `ZeroRttPolicy \| None` | `None` | Replay protection policy for 0-RTT data (server only) |
@@ -75,9 +76,15 @@ config = QuicConfiguration(certificate=cert, private_key=key)
 
 ## Client configuration
 
+Pass a trusted CA bundle as PEM bytes. Replace `ca.pem` with the path to your bundle and use the hostname of your server.
+
 ```python
+from pathlib import Path
+from zoomies import QuicConfiguration
+
 config = QuicConfiguration(
     is_client=True,
     server_name="example.com",
+    ca_certs=Path("ca.pem").read_bytes(),
 )
 ```
