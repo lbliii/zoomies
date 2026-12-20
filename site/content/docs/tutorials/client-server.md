@@ -200,6 +200,8 @@ This experiment holds a reply in memory. Actual packet loss also
 involves [timer callbacks](../../concepts/sans-io/#timer-callbacks).
 An expired timer alone does not deliver bytes to the peer.
 
+[Replay the in-memory request](https://lbliii.github.io/lbliii/http3-request-visualizer/). Stop at the GET and advance one transfer. Notice when the status first becomes visible to the client. The downloadable Python example logs the datagrams on both sides.
+
 ## Next steps
 
 - [0-RTT early data](../../concepts/connection-lifecycle/#0-rtt-early-data) — send data before the handshake completes
