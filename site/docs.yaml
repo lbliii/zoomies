@@ -6,4 +6,9 @@ site:
   name: Zoomies
   tagline: QUIC and HTTP/3 for Python
   description: Zoomies handles QUIC and HTTP/3 in Python. Your event loop delivers datagrams, drives timers and sends the resulting packets.
-mounts: mounts.yaml
+mounts:
+- id: zoomies
+  label: Zoomies
+  content_root: content
+  default: true
+  extensions: [.md]
