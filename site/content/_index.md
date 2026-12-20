@@ -13,14 +13,12 @@ pip install bengal-zoomies
 ```python
 from zoomies import h3
 
-method = h3.Header(
+get = h3.Header(
     name=":method",
     value="GET",
 )
-block = h3.encode_headers(
-    [method]
-)
-print(h3.decode_headers(block))
+msg = h3.encode_headers([get])
+print(h3.decode_headers(msg))
 ```
 
 The decoded headers contain the original method. A real connection also
