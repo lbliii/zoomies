@@ -73,6 +73,10 @@ after each change and schedule a wakeup if it returns a deadline. A loop
 that only wakes for incoming packets can miss retransmissions and idle
 timeouts.
 
+[Port the send loop from aioquic](https://lbliii.github.io/zoomies/docs/concepts/sans-io/#port-an-aioquic-send-loop).
+If [the HTTP/3 client gets no response](https://lbliii.github.io/zoomies/docs/tutorials/client-server/#why-the-http3-client-gets-no-response), follow the datagrams back from the server.
+[Trace a problem above the transport layer](https://lbliii.github.io/lbliii/python-web-troubleshooting/).
+
 ## Explore the examples
 
 - [Drive a server with select](examples/realistic_server.py)
