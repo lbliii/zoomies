@@ -219,6 +219,7 @@ HandshakeComplete → GET /hello   → HTTP/3 200
 import asyncio
 from zoomies.events import HandshakeComplete
 
+
 async def request(drop_reply=False):
     replies = asyncio.Queue()
 
@@ -227,7 +228,8 @@ async def request(drop_reply=False):
         for event in h3_events(incoming, h3_server):
             if isinstance(event, H3HeadersReceived):
                 h3_server.send_headers(
-                    stream_id=event.stream_id, headers=[(b":status", b"200")],
+                    stream_id=event.stream_id,
+                    headers=[(b":status", b"200")],
                     end_stream=True,
                 )
         for packet in server_quic.send_datagrams(now=monotonic()):
@@ -246,9 +248,14 @@ async def request(drop_reply=False):
                         print("Handshake complete")
                         phase = "response"
                         h3_client.send_headers(
-                            stream_id=0, end_stream=True,
-                            headers=[(b":method", b"GET"), (b":path", b"/hello"),
-                                     (b":scheme", b"https"), (b":authority", b"localhost")],
+                            stream_id=0,
+                            end_stream=True,
+                            headers=[
+                                (b":method", b"GET"),
+                                (b":path", b"/hello"),
+                                (b":scheme", b"https"),
+                                (b":authority", b"localhost"),
+                            ],
                         )
                     for result in h3_client.handle_event(event):
                         if isinstance(result, H3HeadersReceived):
@@ -256,6 +263,7 @@ async def request(drop_reply=False):
                             return
     except TimeoutError:
         print("Timed out waiting for", phase)
+
 
 asyncio.run(request())
 ```
