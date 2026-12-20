@@ -15,6 +15,8 @@ how to schedule the next timeout. This separation is called **sans-I/O**.
 
 [How sans-I/O works](https://lbliii.github.io/zoomies/docs/concepts/sans-io/) · [Connection lifecycle](https://lbliii.github.io/zoomies/docs/concepts/connection-lifecycle/) · [Examples](examples/README.md)
 
+[Trace a QUIC exchange without a socket](https://lbliii.github.io/zoomies/docs/tutorials/client-server/)
+
 ## Is Zoomies the right layer?
 
 - **Serving a Python web app?** [Pounce](https://github.com/lbliii/pounce) uses

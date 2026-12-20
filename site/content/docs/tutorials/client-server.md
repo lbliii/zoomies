@@ -1,12 +1,18 @@
 ---
-title: HTTP/3 Client & Server
-description: Run a full HTTP/3 request and response over QUIC using Zoomies' sans-I/O architecture.
+title: "Run a Python HTTP/3 client and server in memory with Zoomies"
+nav_title: "HTTP/3 Client & Server"
+description: "Trace one QUIC request with no UDP socket. Follow datagrams, timers and HTTP/3 events in a Python loopback example."
 weight: 20
 ---
 
 ## What you'll build
 
 A loopback HTTP/3 client and server in a single script. The client sends a GET request, the server responds with a body, and both sides use `H3Connection` for HTTP/3 framing on top of `QuicConnection`.
+
+[Open the runnable source](https://github.com/lbliii/zoomies/blob/main/examples/client_server.py)
+to try the exchange with repository fixtures. The version below uses a
+local test certificate. Zoomies is in alpha. If you want a server to
+manage sockets, see [HTTP/3 in Pounce](https://lbliii.github.io/pounce/docs/protocols/http3/).
 
 ## Prerequisites
 
@@ -125,6 +131,17 @@ print("Done.")
 2. **connect()** — The client initiates the TLS 1.3 handshake. Four `transfer()` calls complete the round-trips.
 3. **H3Connection** — Sits on top of QUIC, handling HTTP/3 framing, QPACK header encoding, and stream management.
 4. **send_headers / send_data** — HTTP/3 request and response, each carried on QUIC stream 0.
+
+## Trace a missing packet
+
+Log the direction and byte count at each call to `transfer()`. A client
+datagram starts the handshake, the server sends its response and the
+client completes negotiation before sending the request on stream 0.
+
+To simulate a lost datagram, hold back the first client packet in a copy
+of the example. Advancing a clock alone sends nothing. Drive the next
+timer and deliver the resulting outbound packets before expecting a
+response. See [the event loop contract](../../concepts/sans-io/).
 
 ## Next steps
 
