@@ -1,7 +1,7 @@
 ---
 title: "Run a Python HTTP/3 client and server in memory with Zoomies"
 nav_title: "HTTP/3 Client & Server"
-description: "Trace a Python HTTP/3 request without a UDP socket. Diagnose a missing response by following QUIC datagrams from the server to the client."
+description: "Run a Python HTTP/3 client with asyncio and Zoomies. Trace QUIC datagrams to distinguish a handshake timeout from a missing HTTP response."
 weight: 20
 ---
 
@@ -201,6 +201,88 @@ involves [timer callbacks](../../concepts/sans-io/#timer-callbacks).
 An expired timer alone does not deliver bytes to the peer.
 
 [Replay the in-memory request](https://lbliii.github.io/lbliii/http3-request-visualizer/). Stop at the GET and advance one transfer. Notice when the status first becomes visible to the client. The downloadable Python example logs the datagrams on both sides.
+
+## Diagnose an HTTP/3 handshake timeout with asyncio
+
+What if you never reach the GET? Start a fresh copy of the example
+above. Keep everything through the two `H3Connection` constructors.
+Replace the rest, beginning with `client_quic.connect()`, with this
+asyncio client and a tiny in-memory peer.
+
+```text
+client.connect() → drain packets → server
+client           ← asyncio.Queue ← server reply
+HandshakeComplete → GET /hello   → HTTP/3 200
+```
+
+```python
+import asyncio
+from zoomies.events import HandshakeComplete
+
+
+async def request(drop_reply=False):
+    replies = asyncio.Queue()
+
+    async def exchange():
+        incoming = transfer(client_quic, server_quic)
+        for event in h3_events(incoming, h3_server):
+            if isinstance(event, H3HeadersReceived):
+                h3_server.send_headers(
+                    stream_id=event.stream_id,
+                    headers=[(b":status", b"200")],
+                    end_stream=True,
+                )
+        for packet in server_quic.send_datagrams(now=monotonic()):
+            if not drop_reply:
+                replies.put_nowait(packet)
+        packet = await replies.get()
+        return client_quic.datagram_received(packet, ADDR, now=monotonic())
+
+    client_quic.connect()
+    phase = "handshake"
+    try:
+        async with asyncio.timeout(2):
+            while True:
+                for event in await exchange():
+                    if isinstance(event, HandshakeComplete):
+                        print("Handshake complete")
+                        phase = "response"
+                        h3_client.send_headers(
+                            stream_id=0,
+                            end_stream=True,
+                            headers=[
+                                (b":method", b"GET"),
+                                (b":path", b"/hello"),
+                                (b":scheme", b"https"),
+                                (b":authority", b"localhost"),
+                            ],
+                        )
+                    for result in h3_client.handle_event(event):
+                        if isinstance(result, H3HeadersReceived):
+                            print("HTTP/3", dict(result.headers)[b":status"].decode())
+                            return
+    except TimeoutError:
+        print("Timed out waiting for", phase)
+
+
+asyncio.run(request())
+```
+
+Save the combined file as `hello.py` beside the local certificate
+and key. Run `python hello.py`. Expect `Handshake complete` followed
+by `HTTP/3 200`. Change the last line to `asyncio.run(request(True))`
+and start a new process. The peer now discards its replies. You get
+`Timed out waiting for handshake` before a request can leave.
+
+On a network, log the last successful handoff. No outbound datagram
+after `connect()` points to your send loop. Outbound traffic with
+silence on the return path calls for a check of the listener, UDP port
+and route. If the handshake completed, inspect HTTP/3 events instead.
+Keep certificate verification enabled and surface explicit TLS errors.
+
+The queue isolates delivery. The two-second deadline bounds the demo.
+A real UDP transport also needs [QUIC timer callbacks](../../concepts/sans-io/#timer-callbacks)
+and must drain new packets after timer expiry.
 
 ## Next steps
 
