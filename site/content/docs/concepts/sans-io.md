@@ -46,6 +46,10 @@ for dg in conn.send_datagrams(now=monotonic()):
     sock.sendto(dg, addr)
 ```
 
+If the server handles a GET but the client never sees the status,
+[hold the response between the two connections](/docs/tutorials/client-server/#why-the-http3-client-gets-no-response)
+and trace the events before and after delivery.
+
 ## Timer callbacks
 
 Loss recovery requires timers (PTO, idle timeout). Zoomies exposes a `get_timer()` method. You call it, schedule a wakeup, and call `handle_timer()` when it fires.
