@@ -1,7 +1,7 @@
 ---
 title: "Run a Python HTTP/3 client and server in memory with Zoomies"
 nav_title: "HTTP/3 Client & Server"
-description: "Trace one QUIC request with no UDP socket. Follow datagrams, timers and HTTP/3 events in a Python loopback example."
+description: "Trace a Python HTTP/3 request without a UDP socket. Diagnose a missing response by following QUIC datagrams from the server to the client."
 weight: 20
 ---
 
@@ -125,6 +125,16 @@ transfer(client_quic, server_quic)
 print("Done.")
 ```
 
+## What you should see
+
+```text
+Handshake complete
+Server received: GET /hello
+Client received: HTTP/3 200
+Body: Hello from Zoomies!
+Done.
+```
+
 ## What's happening
 
 1. **Two QuicConnections** — One client, one server. They exchange datagrams in memory via the `transfer()` helper (in production you'd use real UDP sockets).
@@ -134,14 +144,61 @@ print("Done.")
 
 ## Trace a missing packet
 
-Log the direction and byte count at each call to `transfer()`. A client
-datagram starts the handshake, the server sends its response and the
-client completes negotiation before sending the request on stream 0.
+### Why the HTTP/3 client gets no response
 
-To simulate a lost datagram, hold back the first client packet in a copy
-of the example. Advancing a clock alone sends nothing. Drive the next
-timer and deliver the resulting outbound packets before expecting a
-response. See [the event loop contract](../../concepts/sans-io/).
+Suppose you see `Server received: GET /hello` but the client never
+prints `200`. The request made it across. Follow the response in the
+opposite direction. Which part of the trip did the server finish?
+
+```text
+server                                            client
+send_headers + send_data
+        │
+send_datagrams  ──── bytes held by your code ───→ datagram_received
+                                                        │
+                                                 H3Connection.handle_event
+                                                        │
+                                                 status 200 + body
+```
+
+In a copy of the script, replace just the line starting with
+`client_events =`. Leave the loop that prints the status and body in place.
+
+```python
+pending = list(server_quic.send_datagrams(now=monotonic()))
+print("Server has a reply:", bool(pending))
+
+client_events = []
+for packet in pending:
+    events = client_quic.datagram_received(packet, ADDR, now=monotonic())
+    client_events.extend(h3_events(events, h3_client))
+```
+
+Run it once. You’ll see `Server has a reply: True`, then the original
+status and body. Now change just the loop header to read the queue again.
+
+```python
+for packet in server_quic.send_datagrams(now=monotonic()):
+```
+
+The first read still reports `True`, but the client prints neither the
+status nor the body. The first call took the reply out of the queue.
+The second found nothing left to deliver. This can happen when a debug
+logger reads the queue before the transport does.
+
+Restore `for packet in pending:`. Read the queue once, then log and
+deliver the same packets.
+
+If your server reports `False`, start at the response calls and confirm
+you’re draining the same connection. If the bytes arrive but no HTTP
+status appears, check that you feed the QUIC events to the client’s
+`H3Connection`. The [aioquic HTTP/3 API](https://aioquic.readthedocs.io/en/latest/h3.html)
+makes the same distinction. With its low-level API the caller drains
+`datagrams_to_send()` after queuing the response.
+
+This experiment holds a reply in memory. Actual packet loss also
+involves [timer callbacks](../../concepts/sans-io/#timer-callbacks).
+An expired timer alone does not deliver bytes to the peer.
 
 ## Next steps
 
