@@ -6,7 +6,7 @@ icon: lightbulb
 nav_title: "Concepts"
 ---
 
-# QUIC concepts for a Zoomies application
+# QUIC concepts
 
 Understand the design decisions and protocol concepts that shape Zoomies. Each concept maps to a layer in the protocol stack.
 

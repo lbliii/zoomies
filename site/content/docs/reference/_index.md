@@ -9,7 +9,7 @@ icon: list-magnifying-glass
 nav_title: "Reference"
 ---
 
-# Zoomies Python API for QUIC connections and events
+# Zoomies API
 
 Complete technical documentation for Zoomies' public API surface.
 
