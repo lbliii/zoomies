@@ -219,6 +219,29 @@ An expired timer alone does not deliver bytes to the peer.
 
 [Replay the in-memory request](https://lbliii.github.io/lbliii/http3-request-visualizer/). Stop at the GET and advance one transfer. Notice when the status first becomes visible to the client. The downloadable Python example logs the datagrams on both sides.
 
+### Test a slow reply without sleeping
+
+A live client can tell you that a timeout expired. It takes more work
+to stop the exchange at the exact moment after the server has replied
+and before the client has seen a byte of that reply.
+
+With Zoomies, your test owns that handoff. Use the `pending` list above
+as a pause button. No socket, packet filter or timed sleep is needed.
+
+| Test step | What the test holds | What the client has observed |
+|---|---|---|
+| Read the server queue once | Reply datagrams | No response status yet |
+| Deliver those same bytes | Nothing left to deliver from that batch | HTTP/3 200 |
+
+[Hold and release the reply](https://lbliii.github.io/lbliii/http3-request-visualizer/#compare).
+The download generates a temporary test identity with OpenSSL, runs the
+exchange in memory and checks for a 200 after delivery. Try stopping
+the script at the “Reply held” line. You already know the server handled
+the request because it printed `GET /hello`.
+
+This isolates delivery order. Keep a live client test for the parts
+outside the protocol, such as a blocked UDP port or a slow event loop.
+
 ## Diagnose an HTTP/3 handshake timeout with asyncio
 
 What if you never reach the GET? Start a fresh copy of the example
