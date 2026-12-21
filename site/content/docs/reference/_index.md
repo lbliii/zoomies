@@ -1,5 +1,5 @@
 ---
-title: "Zoomies Python API for QUIC connections and events"
+title: "Zoomies API"
 description: "Look up connection settings, methods and the events a Python transport needs to handle."
 weight: 30
 menu:

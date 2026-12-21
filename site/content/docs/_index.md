@@ -1,5 +1,5 @@
 ---
-title: "Zoomies documentation for Python QUIC and HTTP/3"
+title: "Zoomies docs"
 draft: false
 weight: 5
 lang: en
