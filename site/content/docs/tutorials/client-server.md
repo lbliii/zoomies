@@ -7,11 +7,28 @@ weight: 20
 
 ## What you'll build
 
-A loopback HTTP/3 client and server in a single script. The client sends a GET request, the server responds with a body, and both sides use `H3Connection` for HTTP/3 framing on top of `QuicConnection`.
+Run a client and server in the same Python process. If you have a
+Zoomies checkout, start at the repository root. This example uses the test
+certificates in `tests/fixtures/` and exchanges datagrams in memory.
 
-[Open the runnable source](https://github.com/lbliii/zoomies/blob/main/examples/client_server.py)
-to try the exchange with repository fixtures. The version below uses a
-local test certificate. Zoomies is in alpha. If you want a server to
+```bash
+uv run python -m examples.client_server
+```
+
+Look for these three lines in order.
+
+```text
+Server received: GET /hello
+Client received: HTTP/3 200
+Client received body: Hello from Zoomies!
+```
+
+If you see the GET but no status, [trace the response](#trace-a-missing-packet).
+If the handshake never completes, [check the in-memory peer](#diagnose-an-http3-handshake-timeout-with-asyncio).
+
+[Read the example source](https://github.com/lbliii/zoomies/blob/main/examples/client_server.py)
+or build the same exchange below with a local test certificate. Both peers
+use `H3Connection` for HTTP/3 framing on top of `QuicConnection`. Zoomies is in alpha. If you want a server to
 manage sockets, see [HTTP/3 in Pounce](https://lbliii.github.io/pounce/docs/protocols/http3/).
 
 ## Prerequisites

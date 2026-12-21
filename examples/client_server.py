@@ -11,6 +11,7 @@ Run from repo root:
 
 import os
 import sys
+from time import monotonic
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -42,8 +43,8 @@ with open(_key, "rb") as f:
 
 def transfer(sender: QuicConnection, receiver: QuicConnection) -> list:
     events = []
-    for dg in sender.send_datagrams():
-        events.extend(receiver.datagram_received(dg, ADDR))
+    for dg in sender.send_datagrams(now=monotonic()):
+        events.extend(receiver.datagram_received(dg, ADDR, now=monotonic()))
     return events
 
 
