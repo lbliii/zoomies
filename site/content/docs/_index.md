@@ -1,5 +1,5 @@
 ---
-title: Documentation
+title: "Zoomies documentation for Python QUIC and HTTP/3"
 draft: false
 weight: 5
 lang: en
@@ -8,7 +8,7 @@ cascade:
   type: doc
   variant: standard
 category: documentation
-description: Guides for using Zoomies — a sans-I/O QUIC and HTTP/3 library for free-threaded Python
+description: "Parse a packet, connect two peers in memory and trace the events that carry a request through Zoomies."
 keywords:
 - zoomies
 - quic
@@ -24,9 +24,10 @@ tags:
 - docs
 variant: overview
 icon: book-open
+nav_title: "Documentation"
 ---
 
-# Documentation
+# Zoomies documentation for Python QUIC and HTTP/3
 
 ## Start Here
 

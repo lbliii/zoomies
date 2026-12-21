@@ -1,7 +1,8 @@
 ---
-title: QuicConnection
-description: The core QUIC connection state machine.
+title: "QuicConnection methods for a Python transport"
+description: "Find the calls for opening a connection, receiving datagrams and collecting packets to send."
 weight: 30
+nav_title: "QuicConnection"
 ---
 
 ## QuicConnection

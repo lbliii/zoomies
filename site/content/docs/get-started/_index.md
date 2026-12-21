@@ -1,6 +1,6 @@
 ---
-title: Get Started
-description: Install Zoomies and send your first QUIC packets
+title: "Start using Zoomies for QUIC in Python"
+description: "Choose an installation method and try the packet examples before setting up a client and server."
 draft: false
 weight: 10
 tags:
@@ -12,6 +12,7 @@ keywords:
 - quickstart
 category: onboarding
 icon: rocket
+nav_title: "Get Started"
 ---
 
 ## Install

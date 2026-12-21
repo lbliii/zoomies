@@ -1,7 +1,8 @@
 ---
-title: Events
-description: All event types emitted by QuicConnection and H3Connection.
+title: "QUIC and HTTP/3 events emitted by Zoomies"
+description: "Identify the events that signal a completed handshake, received headers or new stream data."
 weight: 10
+nav_title: "Events"
 ---
 
 ## QUIC Events

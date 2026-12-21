@@ -1,7 +1,8 @@
 ---
-title: Installation
-description: Install Zoomies with pip or uv.
+title: "Install the bengal-zoomies package with pip or uv"
+description: "Install Zoomies in a Python environment and check which package name to install and which module to import."
 weight: 10
+nav_title: "Installation"
 ---
 
 ## Requirements
