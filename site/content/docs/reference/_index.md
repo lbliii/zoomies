@@ -1,14 +1,15 @@
 ---
-title: Reference
-description: API reference — events, configuration, connections, and types
+title: "Zoomies Python API for QUIC connections and events"
+description: "Look up connection settings, methods and the events a Python transport needs to handle."
 weight: 30
 menu:
   main:
     weight: 30
 icon: list-magnifying-glass
+nav_title: "Reference"
 ---
 
-# Reference
+# Zoomies Python API for QUIC connections and events
 
 Complete technical documentation for Zoomies' public API surface.
 

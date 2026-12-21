@@ -1,13 +1,13 @@
 ---
-title: Tutorials
+title: "Build and debug HTTP/3 requests in Python"
 nav_title: Tutorials
-description: Step-by-step guides for building with Zoomies
+description: "Run the Zoomies client and server examples and trace what happens when a reply never reaches the client."
 weight: 40
 draft: false
 icon: graduation-cap
 ---
 
-# Tutorials
+# Build and debug HTTP/3 requests in Python
 
 Hands-on guides that walk you through complete protocol workflows. Start with [[docs/get-started|Get Started]] if you're new to Zoomies.
 

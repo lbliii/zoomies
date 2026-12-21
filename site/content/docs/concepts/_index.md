@@ -1,11 +1,12 @@
 ---
-title: Concepts
-description: Core ideas behind Zoomies — sans-I/O, QUIC connections, HTTP/3, and free-threading
+title: "QUIC concepts for a Zoomies application"
+description: "Learn which side owns the network socket, how a QUIC connection changes state and where HTTP/3 fits."
 weight: 20
 icon: lightbulb
+nav_title: "Concepts"
 ---
 
-# Concepts
+# QUIC concepts for a Zoomies application
 
 Understand the design decisions and protocol concepts that shape Zoomies. Each concept maps to a layer in the protocol stack.
 

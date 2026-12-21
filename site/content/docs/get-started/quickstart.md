@@ -1,8 +1,11 @@
 ---
-title: Quickstart
-description: Parse a QUIC packet and run a sans-I/O connection in five minutes.
+title: "Parse a QUIC header in Python with Zoomies"
+description: "Read the version and destination connection ID from a sample packet, then encode and decode an HTTP/3 header list."
 weight: 20
+nav_title: "Quickstart"
 ---
+
+You can read the version and destination connection ID without opening a socket. This sample uses a dummy payload, so stop at the header. For a full request, [run two peers in memory](../../tutorials/client-server/).
 
 ## Parse a QUIC header
 

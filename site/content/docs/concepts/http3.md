@@ -1,7 +1,8 @@
 ---
-title: HTTP/3
-description: H3Connection, QPACK header compression, and request/response handling.
+title: "How Zoomies handles HTTP/3 headers and data"
+description: "Pass QUIC events to H3Connection and see how QPACK headers and body data reach a Python handler."
 weight: 30
+nav_title: "HTTP/3"
 ---
 
 ## Overview

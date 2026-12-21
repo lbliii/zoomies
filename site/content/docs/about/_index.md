@@ -1,15 +1,16 @@
 ---
-title: About
-description: Architecture, design decisions, and the b-stack ecosystem
+title: "How Zoomies implements QUIC in Python"
+description: "Explore the design choices behind the protocol layers and see where a host application takes over network I/O."
 weight: 50
 layout: doc_list
 menu:
   main:
     weight: 40
 icon: info
+nav_title: "About"
 ---
 
-# About
+# How Zoomies implements QUIC in Python
 
 Zoomies is a sans-I/O protocol library for QUIC (RFC 9000) and HTTP/3 (RFC 9114),
 written in pure Python for free-threaded Python 3.14t. It is part of the b-stack — a

@@ -1,7 +1,8 @@
 ---
-title: Configuration
-description: QuicConfiguration options for connections.
+title: "Configure a QUIC client or server with Zoomies"
+description: "Compare QuicConfiguration settings for a client and server, including the server name, certificate and private key."
 weight: 20
+nav_title: "Configuration"
 ---
 
 ## QuicConfiguration

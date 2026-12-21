@@ -1,7 +1,8 @@
 ---
-title: Architecture
-description: How Zoomies layers compose — from packets to HTTP/3.
+title: "From a QUIC datagram to an HTTP/3 event in Zoomies"
+description: "Follow the layers that turn a packet into a stream and a stream into an HTTP request or response."
 weight: 10
+nav_title: "Architecture"
 ---
 
 ## Layer stack

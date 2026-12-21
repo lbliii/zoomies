@@ -1,7 +1,8 @@
 ---
-title: Sans-I/O Pattern
-description: How Zoomies separates protocol logic from network I/O.
+title: "How a sans-I/O QUIC loop sends and receives packets"
+description: "Connect Zoomies to your transport by passing in datagrams, draining outbound packets and scheduling timers."
 weight: 10
+nav_title: "Sans-I/O Pattern"
 ---
 
 ## What is sans-I/O?
