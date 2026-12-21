@@ -27,7 +27,7 @@ icon: book-open
 nav_title: "Documentation"
 ---
 
-# Zoomies documentation for Python QUIC and HTTP/3
+# Zoomies docs
 
 ## Start Here
 
