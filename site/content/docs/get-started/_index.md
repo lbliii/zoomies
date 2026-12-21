@@ -1,5 +1,5 @@
 ---
-title: "Start using Zoomies for QUIC in Python"
+title: "Start Zoomies"
 description: "Choose an installation method and try the packet examples before setting up a client and server."
 draft: false
 weight: 10

@@ -1,5 +1,5 @@
 ---
-title: "QUIC concepts for a Zoomies application"
+title: "QUIC concepts"
 description: "Learn which side owns the network socket, how a QUIC connection changes state and where HTTP/3 fits."
 weight: 20
 icon: lightbulb
