@@ -96,3 +96,12 @@ PYTHON_GIL=0 uv run pytest
 ```
 
 [Architecture](docs/architecture-guide.md) · [API reference](https://lbliii.github.io/zoomies/docs/reference/) · [MIT license](LICENSE)
+
+## Preview the documentation theme
+
+Run `./studio.sh` with uv to build a temporary Pages site and open Plume
+Studio. Pass a staged Pages directory to reuse an export. Click an element
+to trace its styles, then use **Compare live** to try edits across the home
+page and reader at phone or desktop widths. The shared Vanilla theme
+is preview-only. Make permanent changes upstream.
+Stop with Ctrl-C.
